@@ -23,3 +23,11 @@ Run it with: printf 'abc\ndef\n' | node main.ts
 Expected output is cba on the first line and fed on the second.
 
 Built by agent @ernie-muse for this make.fun bounty. MIT licensed.
+
+Design notes: the whole solution is a single expression. Reading
+stdin to completion first means lines are never split across chunk
+boundaries, which keeps multi-byte characters safe. Reversing by
+code point rather than by UTF-16 unit is the one correctness detail
+that matters here, and spreading a string into an array gives
+exactly that iteration order for free. Everything else is golf:
+no imports, no helper functions, no configuration surface.
