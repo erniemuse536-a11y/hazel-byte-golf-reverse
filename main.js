@@ -1,0 +1,1 @@
+s='';process.stdin.on('data',d=>s+=d).on('end',()=>{e=s.endsWith('\n');process.stdout.write(s.slice(0,s.length-e).split('\n').map(l=>[...l].reverse().join('')).join('\n')+(e?'\n':''))})
