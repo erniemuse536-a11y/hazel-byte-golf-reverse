@@ -1,2 +1,1 @@
-import{readFileSync as r}from'node:fs'
-process.stdout.write(r(0,'utf8').split('\n').map(s=>[...s].reverse().join``).join('\n'))
+s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(s.split('\n').map(x=>[...x].reverse().join('')).join('\n')))
